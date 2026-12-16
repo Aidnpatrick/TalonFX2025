@@ -28,9 +28,13 @@ public class RobotContainer {
 
   private void configureBindings() {
     // Schedule `ExampleCommand` when `exampleCondition` changes to `true`
+    // m_driveTrain.setDefaultCommand(
+    // new ArcadeDrive(m_driveTrain, () -> -m_driverController.getLeftY(), () -> -m_driverController.getRightX())
+    // );
+
     m_driveTrain.setDefaultCommand(
-    new ArcadeDrive(m_driveTrain, () -> -m_driverController.getLeftY(), () -> -m_driverController.getRightX())
-    );
+      new ArcadeDrive(m_driveTrain, () -> -m_driverController.getLeftY(), () -> -m_driverController.getLeftX())
+      );
   }
   
   public Command getAutonomousCommand() {
