@@ -31,7 +31,7 @@ public class ArcadeDrive extends Command {
   // Called every time the scheduler runs while the command is scheduled.
   @Override
   public void execute() {
-    m_driveTrain.arcadeDrive(m_speedSupplier.getAsDouble(), m_rotationSupplier.getAsDouble());
+    m_driveTrain.arcadeDrive(m_speedSupplier.getAsDouble()*0.5, m_rotationSupplier.getAsDouble());
   }
 
   // Called once the command ends or is interrupted.

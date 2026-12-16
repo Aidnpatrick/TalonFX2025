@@ -12,17 +12,20 @@ import com.ctre.phoenix.motorcontrol.can.TalonSRX;
 
 public class DriveTrain extends SubsystemBase {
 
-  private final TalonSRX leftLead = new TalonSRX(1);
-  private final TalonSRX rightLead = new TalonSRX(0);
+  private final TalonSRX leftLead = new TalonSRX(3);
+  private final TalonSRX rightLead = new TalonSRX(1);
 
-  private final TalonSRX leftFollower = new TalonSRX(0);
-  private final TalonSRX rightFollower = new TalonSRX(0);
+  private final TalonSRX leftFollower = new TalonSRX(4);
+  private final TalonSRX rightFollower = new TalonSRX(2);
+
 
 
   private DifferentialDrive  differentialDrive;
 
   public DriveTrain() {
     
+    rightLead.setInverted(true);
+    rightFollower.setInverted(true);
 
     rightFollower.follow(rightLead);
     leftFollower.follow(leftLead);
